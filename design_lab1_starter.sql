@@ -167,13 +167,13 @@ WHERE tutor_id = 501;
 --
 -- Write the INSERT. Copy the error into a comment.
 -- =================================================================
-Insert into table anamoly_copy include course_code = CIS 4720 and course_title = Database Management
+Insert into anomaly_copy (course_code, course_title) values ('CIS 4720', 'Database Management');
 -- error: field session_id doesn't have default value
 
 -- Answer session id and student id form the key, so every row needs both,
 -- A course cannot be recorded until a session has happened in it. This is the insert anomaly
 
-select * from anamoly_copy;
+select * from anomaly_copy;
 -- =================================================================
 -- STEP 8. The delete problem
 --
@@ -181,7 +181,7 @@ select * from anamoly_copy;
 -- =================================================================
 
 -- session 103 was entered by mistake. Remove every row with session_id = 103
--- delete from anomaly_copy where session_id= 103;
+delete from anomaly_copy where session_id= 103;
 
 SELECT DISTINCT course_code, course_title
 FROM anomaly_copy
@@ -217,17 +217,19 @@ group by student_id;
 -- =================================================================
 
 -- one row per student. student_id is the key
-CREATE TABLE student (
+CREATE TABLE student(
 student_id INT PRIMARY KEY,
 student_name VARCHAR(40) NOT NULL,
 student_major VARCHAR(30)
 );
 
+
+
 -- create table tutor
 CREATE TABLE tutor (
 tutor_id INT PRIMARY KEY,
 tutor_name VARCHAR(40) NOT NULL,
-tutor_email VARCHAR(60) NOT NULL
+tutor_email VARCHAR(60) NOT NULL UNIQUE
 );
 
 -- create table course
@@ -297,7 +299,7 @@ select * from session;
 -- 11 rows
 -- No distinct every 1NF row is already one attendance
 INSERT INTO attendance (session_id, student_id, rating)
-SELECT session_id, student_id, student_rating
+SELECT session_id, student_id, rating
 FROM tutoring_1nf;
 
 select * from attendance;
