@@ -38,6 +38,8 @@ use tutoring_db;
 -- column: every student who came is crammed into one cell.
 -- ======================================================================
 
+
+
 CREATE TABLE tutoring_sheet (
     session_id   INT,
     session_date DATE,
@@ -49,6 +51,7 @@ CREATE TABLE tutoring_sheet (
     course_title VARCHAR(40),
     students     VARCHAR(200)
 );
+
 INSERT INTO tutoring_sheet VALUES (101, '2026-09-08', 'LIB 110', 501, 'Maya Chen', 'maya.chen@tutor.edu', 'CIS 2000', 'Information Systems', '1001 Ana Lopez (CIS), 1003 Chloe Nguyen (CIS)');
 INSERT INTO tutoring_sheet VALUES (102, '2026-09-08', 'LIB 112', 502, 'Omar Haddad', 'omar.haddad@tutor.edu', 'ACC 2100', 'Financial Accounting', '1002 Ben Ortiz (Accounting)');
 INSERT INTO tutoring_sheet VALUES (103, '2026-09-10', 'LIB 110', 501, 'Maya Chen', 'maya.chen@tutor.edu', 'MATH 1600', 'Statistics', '1001 Ana Lopez (CIS), 1004 Dev Patel (Biology), 1005 Elena Ruiz (Undeclared)');
@@ -77,7 +80,7 @@ SELECT * FROM tutoring_sheet;
 -- 3, is right because the name is typed the same way every time
 SELECT COUNT(*) FROM tutoring_sheet WHERE students LIKE '%Ana Lopez%';
 -- how many student visits were there in total?
---6, not right because this counts sessions. Eleven students came
+-- 6, not right because this counts sessions. Eleven students came
 SELECT COUNT(*) FROM tutoring_sheet;
 
 
@@ -136,7 +139,7 @@ select * from tutoring_1nf;
 
 select * from anomaly_copy;
 
---syntax is copied from the handout
+-- syntax is copied from the handout
 -- =================================================================
 -- STEP 6. The update problem
 --
@@ -167,7 +170,7 @@ WHERE tutor_id = 501;
 --
 -- Write the INSERT. Copy the error into a comment.
 -- =================================================================
-Insert into anomaly_copy (course_code, course_title) values ('CIS 4720', 'Database Management');
+-- Insert into anomaly_copy (course_code, course_title) values ('CIS 4720', 'Database Management');
 -- error: field session_id doesn't have default value
 
 -- Answer session id and student id form the key, so every row needs both,
@@ -181,7 +184,7 @@ select * from anomaly_copy;
 -- =================================================================
 
 -- session 103 was entered by mistake. Remove every row with session_id = 103
-delete from anomaly_copy where session_id= 103;
+-- delete from anomaly_copy where session_id= 103;
 
 SELECT DISTINCT course_code, course_title
 FROM anomaly_copy
@@ -202,7 +205,7 @@ count(DISTINCT student_major) as majors
 from tutoring_1nf
 group by student_id;
 
---- the key is student_id, and session_id
+-- the key is student_id, and session_id
 -- column ( SESSION_DATE, TUTOR_NAME, ROOM, TUTOR_EMAIL, COURSE_CODE, COURSE_TITLE, STUDENT_NAME, STUDENT_MAJOR, RATING.)
 -- DETERMINES (SESSION_DATE, TUTOR_ID, SESION_ID, TUTOR_EMAIL, COURSE_CODE, COURSE_TITLE, STUDENT_NAME, STUDENT_MAJOR, RATING.)
 
@@ -250,7 +253,7 @@ FOREIGN KEY (course_code) REFERENCES course(course_code)
 );
 
 -- create table attendance
-CREATE TABLE attendance (
+CREATE TABLE attendance(
 session_id INT NOT NULL,
 student_id INT NOT NULL,
 rating INT CHECK (rating BETWEEN 1 AND 5),
@@ -266,7 +269,7 @@ show full tables;
 -- STEP 11. Load the five tables from tutoring_1nf
 -- =================================================================
 
---each table loaded from tutoring_1nf. Distinct removes repeats
+-- each table loaded from tutoring_1nf. Distinct removes repeats
 -- Insert can take its rows from a select instead of a values list.
 
 -- one row per student, taken from the 1NF table
@@ -276,6 +279,7 @@ INSERT INTO student (student_id, student_name, student_major)
 SELECT DISTINCT student_id, student_name, student_major
 FROM tutoring_1nf;
 
+select * from student;
 -- 3 rows
 INSERT INTO tutor (tutor_id, tutor_name, tutor_email)
 SELECT DISTINCT tutor_id, tutor_name, tutor_email
@@ -324,7 +328,7 @@ FROM attendance a
 JOIN session se ON a.session_id = se.session_id
 JOIN tutor t ON se.tutor_id = t.tutor_id
 JOIN course c ON se.course_code = c.course_code
-JOIN student st ON a.student_id = st.student_id;-- how many rows match tutoring_1nf on every column?
+JOIN student st ON a.student_id = st.student_id;  -- how many rows match tutoring_1nf on every column?
 SELECT COUNT(*)
 FROM tutoring_1nf o
 JOIN tutoring_rebuilt r
